@@ -420,7 +420,7 @@ class ClinicApp:
             "Revenue Summary",
             f"Total Revenue: Le{self.total_revenue:.2f}\n"
             f"Active Patients: {len(self.patient_records)}\n"
-            f"Average Fee: Le{self.total_revenue / len(self.patient_records):.2f if self.patient_records else 0:.2f}"
+            f"Average Fee: Le{(self.total_revenue / len(self.patient_records) if self.patient_records else 0):.2f}"
         )
 
     # ==========================================
