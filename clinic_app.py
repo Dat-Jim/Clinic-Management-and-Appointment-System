@@ -1,8 +1,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 from random import randint
-from PIL import Image, ImageTk
-import os
+
 
 
 class ClinicApp:
@@ -39,18 +38,6 @@ class ClinicApp:
         self.root.title("Clinic Management & Appointment System")
         self.root.geometry("1200x700")
         self.root.resizable(True, True)
-        
-        # Try to load background image
-        self.bg_image = None
-        try:
-            bg_image_path = "image/bd_photo.jpg"
-            if os.path.exists(bg_image_path):
-                bg_image = Image.open(bg_image_path)
-                self.bg_image = ImageTk.PhotoImage(bg_image)
-                bg_label = tk.Label(self.root, image=self.bg_image)
-                bg_label.place(x=0, y=0, relwidth=1, relheight=1)
-        except Exception as e:
-            print(f"Background image not found: {e}")
 
         # Core Application Variables
         self.patient_records = []
@@ -541,7 +528,7 @@ class ClinicApp:
         row2 = tk.Frame(parent, bg=self.WHITE)
         row2.pack(fill="x", pady=10)
 
-        tk.Label(row2, text="Age", bg=self.WHITE, fg=self.TEXT_DARK, font=("Arial", 10)).pack(side="left", anchor="w", padx=(0, 20), fill="x", expand=True)
+        tk.Label(row2, text="Age", bg=self.WHITE, fg=self.TEXT_DARK, font=("Arial", 10)).pack(side="left", anchor="w", padx=(0, ), fill="x", expand=True)
         tk.Label(row2, text="Gender", bg=self.WHITE, fg=self.TEXT_DARK, font=("Arial", 10)).pack(side="left", anchor="w", fill="x", expand=True)
 
         row2_input = tk.Frame(parent, bg=self.WHITE)
@@ -652,8 +639,8 @@ class ClinicApp:
         final_amount_to_pay = consultation_fee - age_discount - insurance_coverage
 
         # Generate IDs
-        patient_ID = f"PAT-{randint(*self.PATIENT_ID_RANGE)}"
-        doctor_ID = f"DOC-{randint(*self.DOCTOR_ID_RANGE)}"
+        patient_id = f"PAT-{randint(*self.PATIENT_ID_RANGE)}"
+        doctor_id = f"DOC-{randint(*self.DOCTOR_ID_RANGE)}"
         appointment_ref = f"REF-{randint(10000, 99999)}"
 
         # Create record
@@ -680,10 +667,10 @@ class ClinicApp:
             f"Reference: {appointment_ref}\n"
             f"Priority: {triage_priority}\n\n"
             f"Patient: {self.ent_fname.get()} {self.ent_lname.get()}\n"
-            f"Patient ID: {patient_ID}\n"
+            f"Patient ID: {patient_id}\n"
             f"Age: {p_age}\n\n"
             f"Doctor: {self.ent_doc.get()}\n"
-            f"Doctor ID: {doctor_ID}\n"
+            f"Doctor ID: {doctor_id}\n"
             f"Schedule: {self.ent_date.get()} @ {self.ent_time.get()}\n\n"
             f"{'─'*50}\n"
             f"Base Fee: Le{consultation_fee:.2f}\n"
